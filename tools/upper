@@ -1,0 +1,5 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "upper: no such file" >&2; exit 1; }
+[ -s "$1" ] || { echo "(empty)"; exit 0; }
+LC_ALL=C tr a-z A-Z < "$1"
