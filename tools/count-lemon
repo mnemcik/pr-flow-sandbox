@@ -1,4 +1,4 @@
 #!/bin/bash
 set -u
 [ -f "${1-}" ] || { echo "count-lemon: no such file" >&2; exit 1; }
-grep -ciw lemon < "$1" || [ $? = 1 ]
+grep -cw lemon < "$1" || [ $? = 1 ]
