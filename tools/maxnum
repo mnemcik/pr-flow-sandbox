@@ -1,0 +1,4 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "maxnum: no such file" >&2; exit 1; }
+sort -n -- "$1" | tail -n 1
