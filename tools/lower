@@ -1,0 +1,4 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "lower: no such file" >&2; exit 1; }
+LC_ALL=C tr A-Z a-z < "$1"
