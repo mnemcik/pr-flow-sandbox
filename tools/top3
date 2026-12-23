@@ -1,0 +1,4 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "top3: no such file" >&2; exit 1; }
+head -n 3 -- "$1"
