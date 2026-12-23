@@ -7,4 +7,4 @@ A throwaway repository for testing the `pr-workflow` plugin of https://github.co
 - `./textkit count <file>` prints the number of words in a file.
 - `./textkit clean <dir>` deletes the `*.tmp` files directly in a directory and prints each name.
 
-`hooks/pre-commit` refuses a commit that adds a `*.tmp` file. Run the tests with `bash tests/run.sh`.
+`hooks/pre-commit` refuses a commit that adds a `*.tmp` or `*.bak` file. Run the tests with `bash tests/run.sh`.
