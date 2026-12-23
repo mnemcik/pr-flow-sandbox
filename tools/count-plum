@@ -1,0 +1,4 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "count-plum: no such file" >&2; exit 1; }
+grep -ciw plum < "$1" || [ $? = 1 ]
