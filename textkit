@@ -4,6 +4,13 @@ set -u
 case "${1-}" in
   count) [ -f "${2-}" ] || { echo "textkit: no such file" >&2; exit 1; }; wc -w < "$2" | tr -d ' ' ;;
   clean) [ -d "${2-}" ] || { echo "textkit: no such directory" >&2; exit 1; }
-         for f in "$2"/*.tmp; do [ -f "$f" ] || continue; rm -- "$f" && echo "${f##*/}"; done ;;
-  *) echo "usage: textkit count <file> | clean <dir>" >&2; exit 2 ;;
+         yes=0; print=0
+         for o in "${@:3}"; do case "$o" in --yes) yes=1 ;; --print) print=1 ;; esac; done
+         [ $yes = 1 ] || { echo "textkit: clean deletes files; add --yes to confirm" >&2; exit 3; }
+         for f in "$2"/*.tmp; do
+           [ -f "$f" ] || continue
+           [ $print = 1 ] || rm -- "$f" || continue
+           echo "${f##*/}"
+         done ;;
+  *) echo "usage: textkit count <file> | clean <dir> --yes [--print]" >&2; exit 2 ;;
 esac
