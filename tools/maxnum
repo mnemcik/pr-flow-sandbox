@@ -1,4 +1,8 @@
 #!/bin/bash
-set -u
+# maxnum: prints the largest whole number in a file (one per line).
+# A line counts when it holds only digits, with an optional minus sign in front;
+# spaces and a carriage return around the number are ignored.
+set -uo pipefail
+export LC_ALL=C
 [ -f "${1-}" ] || { echo "maxnum: no such file" >&2; exit 1; }
-sort -n -- "$1" | tail -n 1
+sed -nE $'s/^[ \r]*(-?[0-9]+)[ \r]*$/\\1/p' < "$1" | sort -n | tail -n 1
