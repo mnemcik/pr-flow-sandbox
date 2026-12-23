@@ -3,7 +3,10 @@
 set -u
 case "${1-}" in
   count) [ -f "${2-}" ] || { echo "textkit: no such file" >&2; exit 1; }; wc -w < "$2" | tr -d ' ' ;;
+  lines) [ -f "${2-}" ] || { echo "textkit: no such file" >&2; exit 1; }
+         # awk, not wc -l: a last line without a newline counts too.
+         LC_ALL=C awk 'END { print NR }' < "$2" ;;
   clean) [ -d "${2-}" ] || { echo "textkit: no such directory" >&2; exit 1; }
          for f in "$2"/*.tmp; do [ -f "$f" ] || continue; rm -- "$f" && echo "${f##*/}"; done ;;
-  *) echo "usage: textkit count <file> | clean <dir>" >&2; exit 2 ;;
+  *) echo "usage: textkit count <file> | lines <file> | clean <dir>" >&2; exit 2 ;;
 esac
