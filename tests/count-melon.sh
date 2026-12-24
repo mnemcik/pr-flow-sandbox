@@ -8,7 +8,7 @@ printf 'Melon pie\nMELON\none melon\n' > "$t/a"; is "lower case only" "$(tools/c
 is "GREP_OPTIONS ignored" "$(GREP_OPTIONS=-i tools/count-melon "$t/a" 2> /dev/null)" 1
 printf 'melons\nwatermelon\none melon\n' > "$t/a"; is "whole word only" "$(tools/count-melon "$t/a")" 1
 printf 'melon melon\n' > "$t/a"; is "lines, not matches" "$(tools/count-melon "$t/a")" 1
-printf 'x\0y\none melon\nz\0melon\n' > "$t/a"; is "file with NUL bytes" "$(tools/count-melon "$t/a")" 2
+printf 'melon\0melon\n' > "$t/a"; is "NUL bytes don't split a line" "$(tools/count-melon "$t/a")" 1
 printf 'nothing\n' > "$t/b"; out=$(tools/count-melon "$t/b"); is "no match, exit code" $? 0; is "no match" "$out" 0
 out=$(tools/count-melon "$t/none" 2> "$t/err"); is "missing file, exit code" $? 1; is "missing file, stdout" "$out" ""; is "missing file, stderr" "$(cat "$t/err")" "count-melon: no such file"
 chmod 000 "$t/b"
