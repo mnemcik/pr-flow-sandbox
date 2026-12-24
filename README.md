@@ -5,6 +5,7 @@ A throwaway repository for testing the `pr-workflow` plugin of https://github.co
 `textkit` is a tiny shell tool the test issues change:
 
 - `./textkit count <file>` prints the number of words in a file.
+- `./textkit first <file>` prints the first line of a file.
 - `./textkit clean <dir>` deletes the `*.tmp` files directly in a directory and prints each name.
 
 `hooks/pre-commit` refuses a commit that adds a `*.tmp` file. Run the tests with `bash tests/run.sh`.
