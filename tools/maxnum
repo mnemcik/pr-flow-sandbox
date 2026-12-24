@@ -5,4 +5,5 @@
 set -uo pipefail
 export LC_ALL=C
 [ -f "${1-}" ] || { echo "maxnum: no such file" >&2; exit 1; }
-sed -nE $'s/^[ \r]*(-?[0-9]+)[ \r]*$/\\1/p' < "$1" | sort -n | tail -n 1
+# macOS sed ends a line at a NUL byte, so turn those into a character that isn't part of a number.
+tr '\000' x < "$1" | sed -nE $'s/^[ \r]*(-?[0-9]+)[ \r]*$/\\1/p' | sort -n | tail -n 1

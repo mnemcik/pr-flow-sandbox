@@ -15,12 +15,16 @@ max "a word is left out" '0\nabc\n' 0
 # -5 is the only number here, so any line wrongly counted would win.
 max "a plus sign is left out" '-5\n+12\n' -5
 for l in 12.5 1e3 '4 5' '- 3' --3 '\t9' '9\t'; do max "'$l' is left out" "-5\n$l\n" -5; done
+max "a NUL byte after the digits is left out" '-5\n9\0abc\n9\0\n' -5
 max "spaces around a number" '3\n  12  \n7\n' 12
 max "Windows line endings" '3\r\n12\r\n7\r\n' 12
 max "leading zeros are kept" '3\n0012\n7\n' 0012
 max "no newline at the end" '3\n12' 12
 max "an empty file" '' ''
 max "no whole number" 'abc\n\n' ''
+
+# Bytes that aren't valid text in the user's locale don't stop the tool.
+export LC_ALL=en_US.UTF-8; max "a byte that isn't UTF-8 is left out" '3\n\3779\n5\n' 5; unset LC_ALL
 
 # A file named "-" is read, not standard input.
 echo 5 > "$t/-"; is 'a file named "-"' "$(cd "$t" && echo 99 | "$m" -)" 5
