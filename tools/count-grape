@@ -1,0 +1,11 @@
+#!/bin/bash
+# count-grape: prints the number of lines that contain the word "grape" (lower case only).
+set -u
+unset GREP_OPTIONS # BSD grep reads it, and -i there would count "Grape"
+[ -f "${1-}" ] || { echo "count-grape: no such file" >&2; exit 1; }
+exec < "$1" || exit 1
+grep -cw grape
+s=$?
+# grep exits 1 when no line matches; a count of 0 is a valid result.
+[ "$s" -le 1 ] || exit "$s"
+exit 0
