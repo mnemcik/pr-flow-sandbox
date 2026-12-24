@@ -1,0 +1,5 @@
+#!/bin/bash
+set -u
+[ -f "${1-}" ] || { echo "count-cherry: no such file" >&2; exit 1; }
+exec < "$1" || exit 1
+grep -ciw cherry || [ $? = 1 ]
