@@ -8,4 +8,6 @@ A throwaway repository for testing the `pr-workflow` plugin of https://github.co
 - `./textkit first <file>` prints the first line of a file.
 - `./textkit clean <dir>` deletes the `*.tmp` files directly in a directory and prints each name.
 
+`tools/count-cherry <file>` prints the number of lines that contain the word `cherry`.
+
 `hooks/pre-commit` refuses a commit that adds a `*.tmp` file. Run the tests with `bash tests/run.sh`.
