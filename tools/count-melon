@@ -1,4 +1,9 @@
 #!/bin/bash
+# count-melon: prints the number of lines that contain the word "melon" (lower case only).
 set -u
+unset GREP_OPTIONS # BSD grep reads it, and -i there would count "Melon"
 [ -f "${1-}" ] || { echo "count-melon: no such file" >&2; exit 1; }
-grep -ciw melon < "$1" || [ $? = 1 ]
+# Opened on its own, so that a failure here isn't taken for grep's "no match" (also status 1).
+exec < "$1" || exit 1
+# -a: with NUL bytes in the file, GNU grep's count can be too high without it.
+grep -acw melon || [ $? = 1 ]
