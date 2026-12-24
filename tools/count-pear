@@ -1,5 +1,6 @@
 #!/bin/bash
 set -u
 [ -f "${1-}" ] || { echo "count-pear: no such file" >&2; exit 1; }
+unset GREP_OPTIONS
 exec < "$1" || exit 1
-grep -ciw pear || [ $? = 1 ]
+grep -cw pear || [ $? = 1 ]
