@@ -7,5 +7,6 @@ printf 'one two\nthree\n' > "$t/a.txt"; is first "$(./textkit first "$t/a.txt")"
 out=$(./textkit first "$t/none" 2>"$t/err"); is "first missing: exit code" "$?" 1
 is "first missing: stdout" "$out" ""; is "first missing: stderr" "$(cat "$t/err")" "textkit: no such file"; rm "$t/err"
 touch "$t/x.tmp"; is clean "$(./textkit clean "$t")" x.tmp; is "clean deletes" "$(ls "$t")" a.txt
+bash tests/maxnum.sh || f=1
 bash tests/count-grape.sh > "$t/out" || { cat "$t/out"; f=1; }
 [ $f = 0 ] && echo "all tests passed"; exit $f

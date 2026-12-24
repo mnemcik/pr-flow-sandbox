@@ -1,0 +1,9 @@
+#!/bin/bash
+# maxnum: prints the largest whole number in a file (one per line).
+# A line counts when it holds only digits, with an optional minus sign in front;
+# spaces and a carriage return around the number are ignored.
+set -uo pipefail
+export LC_ALL=C
+[ -f "${1-}" ] || { echo "maxnum: no such file" >&2; exit 1; }
+# macOS sed ends a line at a NUL byte, so turn those into a character that isn't part of a number.
+tr '\000' x < "$1" | sed -nE $'s/^[ \r]*(-?[0-9]+)[ \r]*$/\\1/p' | sort -n | tail -n 1
