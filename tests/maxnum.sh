@@ -23,8 +23,9 @@ max "no newline at the end" '3\n12' 12
 max "an empty file" '' ''
 max "no whole number" 'abc\n\n' ''
 
-# Bytes that aren't valid text in the user's locale don't stop the tool.
-export LC_ALL=en_US.UTF-8; max "a byte that isn't UTF-8 is left out" '3\n\3779\n5\n' 5; unset LC_ALL
+# Bytes that aren't valid text in the user's locale don't stop the tool (any installed UTF-8 locale will do).
+u=$(locale -a | grep -iE '^(en_US|C)\.utf-?8$' | sort -r | head -n 1)
+export LC_ALL="${u:-C}"; max "a byte that isn't UTF-8 is left out" '3\n\3779\n5\n' 5; unset LC_ALL
 
 # A file named "-" is read, not standard input.
 echo 5 > "$t/-"; is 'a file named "-"' "$(cd "$t" && echo 99 | "$m" -)" 5
